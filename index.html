@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Absentismusprävention als Schulqualität – Arbeitshilfe für Kolleg:innen, Schulleitung und Studierende. Niedersachsen, Schwerpunkt Emsland." />
+  <meta name="robots" content="index,follow" />
+  <title>Absentismusprävention als Schulqualität</title>
+  <style>
+    :root {
+      --page: #F5F7FB;
+      --primary: #1F4E79;
+      --primary-dark: #173B5C;
+      --light-blue: #EAF3FB;
+      --border: #D8E2EE;
+      --text: #1E2A38;
+      --muted: #53687D;
+      --muted-light: #CFE7F8;
+      --green: #2E8B57;
+      --yellow: #F5D66A;
+      --orange: #D88A00;
+      --red: #C94B4B;
+      --white: #FFFFFF;
+      --soft: #F8FBFE;
+      --shadow: 0 1px 4px rgba(23, 59, 92, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--page);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* --- Barrierefreiheit: Skip-Link --- */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 16px;
+      top: 16px;
+      width: auto;
+      height: auto;
+      background: var(--primary);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 12px;
+      z-index: 100;
+      font-weight: 800;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      padding: 28px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex: 0 0 auto;
+      font-size: 26px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: #CFE7F8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 4px 0 8px;
+      font-size: clamp(1.55rem, 4vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 6px 0 0;
+      color: #EAF3FB;
+      max-width: 820px;
+    }
+
+    .audience {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: #EEF3F8;
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: white;
+    }
+    .tab:focus-visible {
+      outline: 3px solid #FFD56B;
+      outline-offset: 2px;
+    }
+
+    main { padding: 20px 0 60px; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .stack { display: grid; gap: 16px; }
+    .grid-2 { display: grid; gap: 16px; }
+    .grid-4 { display: grid; gap: 12px; }
+
+    @media (min-width: 760px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .layout-if { grid-template-columns: 320px 1fr; }
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card { background: var(--light-blue); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid #B9D5EA;
+      background: var(--light-blue);
+      color: var(--primary);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge.green { background: #EFFAF4; border-color: #BFE3CE; color: var(--green); }
+    .badge.amber { background: #FFF8E6; border-color: #F3D68B; color: #8A5700; }
+    .badge.rose  { background: #FFF1F1; border-color: #F1C5C5; color: var(--red); }
+    .badge.slate { background: #F1F5F9; border-color: var(--border); color: var(--text); }
+
+    h2 {
+      margin: 10px 0 8px;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      line-height: 1.15;
+    }
+    h3 { margin: 8px 0 4px; font-size: 1.02rem; }
+    p  { margin: 8px 0; }
+    .muted { color: var(--muted); }
+
+    .quality-icon {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    details {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    details + details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight: 800; }
+    summary:focus-visible { outline: 3px solid #FFD56B; outline-offset: 2px; border-radius: 8px; }
+
+    .step { display: flex; gap: 12px; }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .situation-list { display: grid; gap: 8px; }
+    .situation-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      background: var(--soft);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+    }
+    .situation-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .situation-btn:focus-visible { outline: 3px solid #FFD56B; outline-offset: 2px; }
+    .situation-btn small {
+      display: block;
+      margin-top: 3px;
+      opacity: .78;
+      font-weight: 700;
+    }
+
+    .ifthen-box {
+      border-radius: 18px;
+      background: var(--soft);
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    ol { padding-left: 22px; }
+    li { margin: 8px 0; }
+
+    label.input-label {
+      display: block;
+      font-weight: 800;
+      font-size: 14px;
+      margin: 14px 0 6px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      border: 1px solid #C9D8E7;
+      border-radius: 18px;
+      padding: 13px 14px;
+      font: inherit;
+      min-height: 48px;
+      color: var(--text);
+      background: white;
+      outline: none;
+    }
+    input[type="number"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 78, 121, .15);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+    }
+
+    /* --- Schulstufen-Auswahl --- */
+    select.input-select {
+      width: 100%;
+      border: 1px solid #C9D8E7;
+      border-radius: 18px;
+      padding: 13px 14px;
+      font: inherit;
+      min-height: 48px;
+      color: var(--text);
+      background: white;
+      cursor: pointer;
+    }
+    select.input-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 78, 121, .15);
+      outline: none;
+    }
+
+    .stage-hint {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stage-hint b { color: var(--primary); }
+
+    /* --- Eingabe-Validierungswarnung --- */
+    .input-warn {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FFF1F1;
+      border: 1px solid #F1C5C5;
+      color: #4A1F1F;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .input-warn.show { display: block; }
+    .input-warn p { margin: 0; font-weight: 400; font-size: 13px; }
+
+    .status-box {
+      border: 1px solid;
+      border-radius: 24px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .status-green  { border-color: var(--green);  background: #EFFAF4; color: #173D28; }
+    .status-yellow { border-color: #E6C24B;       background: #FFFBEA; color: #3E3500; }
+    .status-orange { border-color: var(--orange); background: #FFF8E6; color: #4B2A00; }
+    .status-red    { border-color: var(--red);    background: #FFF1F1; color: #4A1F1F; }
+
+    .status-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 2rem;
+      font-weight: 950;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green);
+      flex: 0 0 auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .stat {
+      border-radius: 18px;
+      padding: 14px;
+      background: var(--soft);
+    }
+    .stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.65rem;
+    }
+    .stat small {
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* --- Wochentagstabelle: jetzt mobiltauglich ohne Scrollen --- */
+    .weekday-table { margin-top: 14px; }
+    .weekday-inner { display: grid; gap: 8px; }
+
+    .weekday-head {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 0 4px;
+    }
+
+    .weekday-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .weekday-name {
+      background: var(--soft);
+      border-radius: 18px;
+      padding: 13px 14px;
+      font-weight: 800;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    .wk-input { display: block; }
+    .wk-label {
+      display: none;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .weekday-head { display: none; }
+      .weekday-row {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "name name"
+          "exc unexc";
+        background: var(--soft);
+        border-radius: 18px;
+        padding: 12px;
+        gap: 10px;
+      }
+      .weekday-name {
+        grid-area: name;
+        background: transparent;
+        padding: 0;
+        min-height: 0;
+      }
+      .wk-input:nth-of-type(1) { grid-area: exc; }
+      .wk-input:nth-of-type(2) { grid-area: unexc; }
+      .wk-label { display: block; }
+    }
+
+    .pattern-box {
+      margin-top: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      background: #EFFAF4;
+    }
+    .pattern-box.warn { background: #FFF8E6; }
+
+    .source-grid { display: grid; gap: 12px; }
+    .source-link {
+      display: inline-flex;
+      margin-top: 8px;
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+    }
+    .source-link:hover, .source-link:focus { color: var(--primary-dark); }
+
+    .procedure-list {
+      counter-reset: step;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .procedure-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      align-items: start;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--soft);
+      padding: 14px;
+    }
+    .procedure-item::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-weight: 900;
+    }
+    .procedure-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+    .procedure-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .emsland-note {
+      border: 1px solid #B9D5EA;
+      background: var(--light-blue);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .emsland-note h3 { margin-top: 0; color: var(--primary-dark); }
+    .emsland-note ul { margin-bottom: 0; padding-left: 20px; }
+
+    @media (min-width: 760px) {
+      .source-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* --- Buttons (Drucken, Zurücksetzen) --- */
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      background: var(--primary);
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .btn:hover, .btn:focus-visible { background: var(--primary-dark); }
+    .btn.secondary {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn.secondary:hover, .btn.secondary:focus-visible {
+      background: var(--light-blue);
+    }
+
+    /* --- Glossar (für Studierende) --- */
+    .glossary dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 6px 18px;
+      margin: 0;
+    }
+    .glossary dt {
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .glossary dd { margin: 0; color: var(--muted); }
+    @media (max-width: 600px) {
+      .glossary dl { grid-template-columns: 1fr; gap: 2px 0; }
+      .glossary dd { margin-bottom: 8px; }
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: var(--primary-dark);
+      color: #CFE7F8;
+      padding: 28px 0;
+      margin-top: 30px;
+    }
+    footer a { color: white; }
+    footer .ftcols {
+      display: grid;
+      gap: 18px;
+    }
+    @media (min-width: 760px) {
+      footer .ftcols { grid-template-columns: 1.2fr 1fr 1fr; }
+    }
+    footer strong { color: white; }
+    footer p { margin: 4px 0; font-size: 14px; }
+
+    /* --- Druckansicht: nur der aktive Tab --- */
+    .print-note { display: none; }
+    @media print {
+      nav, .tabs, .actions, .skip-link, footer { display: none !important; }
+      body { background: white; }
+      .view { display: none !important; }
+      .view.active { display: block !important; page-break-inside: avoid; }
+      .card { box-shadow: none; border-color: #ccc; }
+      .print-note { display: block; }
+      details { break-inside: avoid; }
+      details[open] > summary { margin-bottom: 6px; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 11px; color: #555; }
+      header { background: white; color: var(--text); border-bottom: 2px solid var(--primary); }
+      .hero p, .eyebrow, .audience { color: var(--text); }
+      .logo { background: white; border-color: var(--primary); color: var(--primary); }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header role="banner">
+    <div class="wrap hero">
+      <div class="logo" aria-hidden="true">🏫</div>
+      <div>
+        <p class="eyebrow">Niedersachsen · Schwerpunkt Emsland</p>
+        <h1>Absentismusprävention als Schulqualität</h1>
+        <p>Geringe Fehlzeiten sind ein starkes Qualitätsindiz einer Schule: Sie verweisen auf frühe Wahrnehmung, klare Meldewege, gute Daten, Beziehungsgestaltung und wirksame Unterstützung.</p>
+        <span class="audience">Für Kolleg:innen, Schulleitung und Studierende</span>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Hauptnavigation">
+    <div class="wrap tabs" id="tabs" role="tablist">
+      <button class="tab active" data-tab="start" role="tab" aria-selected="true">Start</button>
+      <button class="tab" data-tab="theory" role="tab" aria-selected="false">Theorie</button>
+      <button class="tab" data-tab="concept" role="tab" aria-selected="false">Konzept</button>
+      <button class="tab" data-tab="ifthen" role="tab" aria-selected="false">Wenn-dann</button>
+      <button class="tab" data-tab="data" role="tab" aria-selected="false">Ampel</button>
+      <button class="tab" data-tab="sources" role="tab" aria-selected="false">Quellen</button>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main" role="main">
+
+    <p class="print-note" style="font-size:13px; color:#555; margin:0 0 12px;">
+      Druckausgabe der Arbeitshilfe „Absentismusprävention als Schulqualität". Niedersachsen · Schwerpunkt Emsland.
+    </p>
+
+    <section id="start" class="view active stack" role="tabpanel" aria-label="Start">
+      <article class="card">
+        <span class="badge">Leitgedanke</span>
+        <h2>Eine gute Schule erkennt Fehlzeiten früh und reagiert verlässlich.</h2>
+        <p class="muted">Fehlzeiten sind Schulentwicklungsdaten. Sie zeigen, ob Schüler:innen angebunden sind, ob Belastungen früh sichtbar werden und ob Schule verbindlich unterstützt.</p>
+      </article>
+
+      <div class="grid-4">
+        <article class="card">
+          <div class="quality-icon">✓</div>
+          <h3>Sofort sehen</h3>
+          <p class="muted">Fehlen fällt am selben Morgen auf.</p>
+        </article>
+        <article class="card">
+          <div class="quality-icon">✓</div>
+          <h3>Sofort klären</h3>
+          <p class="muted">Kontakt erfolgt freundlich, verbindlich und dokumentiert.</p>
+        </article>
+        <article class="card">
+          <div class="quality-icon">✓</div>
+          <h3>Muster erkennen</h3>
+          <p class="muted">Entschuldigte und unentschuldigte Fehlzeiten werden ausgewertet.</p>
+        </article>
+        <article class="card">
+          <div class="quality-icon">✓</div>
+          <h3>Rückkehr sichern</h3>
+          <p class="muted">Nach Fehlzeiten gibt es Anschluss, Unterstützung und Wiedereinstieg.</p>
+        </article>
+      </div>
+
+      <article class="card info-card">
+        <h3>Qualitätsformel</h3>
+        <p>Anwesenheit entsteht durch Beziehung, Struktur, transparente Daten und schnelle, abgestimmte Reaktion.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge slate">Hinweise zur Nutzung</span>
+        <h3>So ist die Seite aufgebaut</h3>
+        <p class="muted">
+          <strong>Theorie</strong> klärt zentrale Begriffe.
+          <strong>Konzept</strong> beschreibt einen Idealablauf in acht Schritten und den formalen Sicherungsweg (Jugendamt / Ordnungsbehörde) mit Abgleich Emsland.
+          <strong>Wenn-dann</strong> liefert pro Situation einen kompakten Handlungspfad.
+          <strong>Ampel</strong> ist ein Selbst-Check-Werkzeug für Fehlzeitenquoten in einem frei wählbaren Zeitraum.
+          <strong>Quellen</strong> bündelt verlinkte Grundlagen.
+        </p>
+        <p class="muted" style="margin-top:6px;">
+          <strong>Datenschutz:</strong> Alle Eingaben in der Ampel bleiben ausschließlich in Ihrem Browser. Es werden keine personenbezogenen Daten erhoben, gespeichert oder übertragen.
+        </p>
+      </article>
+    </section>
+
+    <section id="theory" class="view stack" role="tabpanel" aria-label="Theorie">
+      <article class="card">
+        <span class="badge slate">aufklappbar</span>
+        <h2>Theorie kompakt</h2>
+
+        <details open>
+          <summary>Schulabsentismus</summary>
+          <p class="muted">Oberbegriff für wiederholtes, dauerhaftes oder musterhaftes Fernbleiben vom Unterricht. Für Schule zählt nicht nur die Rechtsfrage, sondern die gefährdete Teilhabe.</p>
+        </details>
+        <details>
+          <summary>Schulschwänzen</summary>
+          <p class="muted">Aktives Fernbleiben, oft verdeckt. Häufig mit geringer Schulbindung, Peer-Bezug, Leistungsfrust oder Konflikten verbunden. Reaktion: Beziehung plus klare Präsenzstruktur.</p>
+        </details>
+        <details>
+          <summary>Schulangst / angstbedingtes Schulmeidungsverhalten</summary>
+          <p class="muted">Angst, psychosomatische Beschwerden oder Überforderung stehen im Vordergrund. Reaktion: kleinschrittige Rückkehr, Schutz vor Beschämung, fachliche Abklärung, bei Bedarf Schulpsychologie einbeziehen.</p>
+        </details>
+        <details>
+          <summary>Elternbedingtes Fernbleiben</summary>
+          <p class="muted">Sorgeberechtigte ermöglichen, stabilisieren oder verursachen Fehlzeiten. Reaktion: Mitwirkung klären, Jugendhilfe einbeziehen, Schutzauftrag beachten.</p>
+        </details>
+        <details>
+          <summary>Entschuldigt, aber auffällig</summary>
+          <p class="muted">Viele entschuldigte Fehltage können ebenfalls ein Warnsignal sein. Statistik muss Häufungen, Randstunden, Montage und Fachmuster sichtbar machen.</p>
+        </details>
+      </article>
+
+      <article class="card glossary">
+        <span class="badge slate">Lesehilfe</span>
+        <h2>Glossar – häufige Abkürzungen</h2>
+        <p class="muted">Schnellnachschlag für Studierende und alle, die das Vokabular noch nicht im Alltag verwenden.</p>
+        <dl>
+          <dt>RLSB</dt><dd>Regionales Landesamt für Schule und Bildung (Niedersachsen). Hier ist u. a. die Schulpsychologie angesiedelt.</dd>
+          <dt>SGB VIII</dt><dd>Achtes Buch Sozialgesetzbuch – Kinder- und Jugendhilfe. § 8a regelt den Schutzauftrag bei Kindeswohlgefährdung.</dd>
+          <dt>KJP</dt><dd>Kinder- und Jugendpsychiatrie.</dd>
+          <dt>Ordnungswidrigkeit</dt><dd>Verstoß gegen Verwaltungsrecht. Bei Schulpflichtverletzung kann die Ordnungsbehörde ein Bußgeld festsetzen.</dd>
+          <dt>Kindeswohlgefährdung</dt><dd>Vorliegen gewichtiger Anhaltspunkte für eine erhebliche Schädigung des Kindeswohls. Schule wirkt nach Schutzauftrag mit dem Jugendamt zusammen.</dd>
+          <dt>Schutzkette</dt><dd>Schulinternes Verfahren, wenn Aufenthaltsort eines Kindes unklar oder Risikolage anzunehmen ist (Information, Kontaktaufnahme, Eskalation).</dd>
+          <dt>Fallrunde</dt><dd>Strukturierte Besprechung mit klar definierter Teilnehmer:innenrunde, Datenbasis und Vereinbarungen.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section id="concept" class="view stack" role="tabpanel" aria-label="Konzept">
+      <article class="card">
+        <span class="badge green">Idealablauf</span>
+        <h2>Präventionskonzept in 8 Schritten</h2>
+      </article>
+
+      <div class="grid-2">
+        <article class="card step"><div class="step-num">1</div><div><h3>Anwesenheit</h3><p class="muted">Jede Stunde wird verlässlich erfasst. Morgens zuerst.</p></div></article>
+        <article class="card step"><div class="step-num">2</div><div><h3>Meldeweg</h3><p class="muted">Unentschuldigtes Fehlen geht automatisch an eine feste Stelle.</p></div></article>
+        <article class="card step"><div class="step-num">3</div><div><h3>Kontakt</h3><p class="muted">Am selben Tag: Anruf, Klärung, Dokumentation.</p></div></article>
+        <article class="card step"><div class="step-num">4</div><div><h3>Statistik</h3><p class="muted">Entschuldigt, unentschuldigt, verspätet, stundenweise und Wochentage getrennt erfassen.</p></div></article>
+        <article class="card step"><div class="step-num">5</div><div><h3>Ampel</h3><p class="muted">Schwellenwerte und Quoten lösen festgelegte Handlungen aus.</p></div></article>
+        <article class="card step"><div class="step-num">6</div><div><h3>Fallrunde</h3><p class="muted">Regelmäßige Kurzbesprechung mit Datenbasis.</p></div></article>
+        <article class="card step"><div class="step-num">7</div><div><h3>Schulpsychologie</h3><p class="muted">Bei Schulangst, psychischer Belastung oder komplexen Verläufen früh einbeziehen.</p></div></article>
+        <article class="card step"><div class="step-num">8</div><div><h3>Schulqualität</h3><p class="muted">Fehlzeiten monatlich als Qualitätsdaten betrachten.</p></div></article>
+      </div>
+
+      <article class="card">
+        <span class="badge amber">Formaler Sicherungsweg</span>
+        <h2>Jugendamt und Ordnungsbehörde bei fortgesetztem unentschuldigtem Fehlen</h2>
+        <p class="muted">Der formale Weg ersetzt keine pädagogische Fallarbeit. Er läuft parallel zur weiteren Lösungssuche, zur Unterstützung des Kindes und zur Rückkehrplanung. Der Abgleich mit den öffentlichen Angaben des Landkreises Emsland ist hier eingearbeitet.</p>
+
+        <div class="emsland-note">
+          <h3>Abgleich Landkreis Emsland</h3>
+          <ul>
+            <li>Der Landkreis Emsland beschreibt vorsätzliches oder fahrlässiges Fernbleiben vom Unterricht als Ordnungswidrigkeit.</li>
+            <li>Die Ahndung erfolgt durch die zuständige Ordnungsbehörde auf Grundlage einer Anzeige der betroffenen Schule.</li>
+            <li>Zuständig ist je nach Gebiet der Schule der Landkreis Emsland oder die Städte Lingen (Ems), Meppen und Papenburg.</li>
+            <li>Für Rückfragen verweist der Landkreis auf den Fachbereich Bildung, Kultur und Sport (Kreishaus I Meppen, Raum 383, Tel. 05931 44-1383).</li>
+            <li>Bei Anhaltspunkten für Kindeswohlgefährdung gilt zusätzlich der emsländische Handlungsleitfaden Kinderschutz mit Meldebogen an das Jugendamt.</li>
+          </ul>
+          <p class="muted" style="margin-top:10px; font-size:13px;">Quelle: Landkreis Emsland, öffentliche Seite zur Schulpflicht. Stand der Verifikation: Mai 2026.</p>
+        </div>
+
+        <div class="procedure-list">
+          <div class="procedure-item"><div><strong>Fehlzeit sofort feststellen</strong><p>Die Anwesenheit wird in jeder Unterrichtsstunde überprüft. Unentschuldigtes Fehlen wird mit Datum, Stunde und Unterrichtsbezug dokumentiert.</p></div></div>
+          <div class="procedure-item"><div><strong>Erstkontakt am selben Tag</strong><p>Die Schule nimmt möglichst noch am selben Tag Kontakt mit den Sorgeberechtigten auf. Ziel: Aufenthaltsort, Grund der Abwesenheit und Unterstützungsbedarf klären.</p></div></div>
+          <div class="procedure-item"><div><strong>Kontaktversuche dokumentieren</strong><p>Jeder Versuch wird mit Uhrzeit, Kontaktweg, Ergebnis und nächster Handlung festgehalten. Auch Nichterreichbarkeit ist ein relevanter Befund.</p></div></div>
+          <div class="procedure-item"><div><strong>Schulleitung informieren</strong><p>Bei weiteren unentschuldigten Fehlzeiten wird die Schulleitung einbezogen, damit die Reaktion koordiniert und rechtssicher erfolgt.</p></div></div>
+          <div class="procedure-item"><div><strong>Individuelle Gespräche führen</strong><p>Mit Schüler:in und Sorgeberechtigten werden Gründe, Belastungen, Unterstützungsbedarf und Verbindlichkeit des Schulbesuchs geklärt.</p></div></div>
+          <div class="procedure-item"><div><strong>Schulisches Beratungssystem einschalten</strong><p>Schulsozialarbeit, Beratungslehrkraft, ggf. Schulpsychologie und weitere schulische Unterstützungssysteme werden fallbezogen beteiligt.</p></div></div>
+          <div class="procedure-item"><div><strong>Frühwarnschwelle: 3 unentschuldigte Versäumnisse in 10 Schulbesuchstagen</strong><p>Diese Schwelle entstammt regionalen Praxisleitfäden (z. B. MaßArbeit Landkreis Osnabrück, Bildungsregion Südniedersachsen) und ist in der niedersächsischen Handreichung als Frühwarnindikator anschlussfähig. An dieser Stelle: erneut Kontakt aufnehmen und schriftlich über weitere formale Schritte informieren.</p></div></div>
+          <div class="procedure-item"><div><strong>Schriftlicher Hinweis an Sorgeberechtigte</strong><p>Im Schreiben wird angekündigt, dass weiteres unentschuldigtes Fehlen umgehend an Jugendamt und zuständige Ordnungsbehörde weitergegeben wird.</p></div></div>
+          <div class="procedure-item"><div><strong>Bei Fortsetzung: Jugendamt informieren</strong><p>Nach niedersächsischer Handreichung wird das Jugendamt einbezogen. Im Emsland ist bei möglicher Kindeswohlgefährdung zusätzlich der Handlungsleitfaden Kinderschutz mit Meldebogen zu beachten.</p></div></div>
+          <div class="procedure-item"><div><strong>Bei Fortsetzung: Anzeige an die zuständige Ordnungsbehörde</strong><p>Nach öffentlicher Darstellung des Landkreises Emsland kann die Schulpflichtverletzung durch Anzeige der betroffenen Schule an die zuständige Ordnungsbehörde weitergegeben werden. Zuständigkeit: Landkreis Emsland bzw. Städte Lingen (Ems), Meppen oder Papenburg, je nach Gebiet der Schule.</p></div></div>
+          <div class="procedure-item"><div><strong>Pädagogische Lösungssuche fortsetzen</strong><p>Parallel bleiben Rückkehrplan, Fallrunde, Schulpsychologie, Die 2. Chance und weitere Unterstützungsmöglichkeiten im Blick.</p></div></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="ifthen" class="view" role="tabpanel" aria-label="Wenn-dann">
+      <div class="grid-2 layout-if">
+        <article class="card">
+          <h2>Situation</h2>
+          <div class="situation-list" id="situations"></div>
+        </article>
+
+        <article class="card">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <h2 id="ifthen-title" style="margin-right:auto;">Erster unentschuldigter Morgen</h2>
+            <span id="ifthen-level" class="badge">Gelb</span>
+          </div>
+
+          <div class="ifthen-box">
+            <span class="label">Wenn</span>
+            <p id="ifthen-if">Schüler:in fehlt. Keine Abmeldung liegt vor.</p>
+          </div>
+
+          <div class="ifthen-box">
+            <span class="label">Dann</span>
+            <ol id="ifthen-then"></ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="data" class="view stack" role="tabpanel" aria-label="Ampel">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Ampel prüfen</h2>
+          <p class="muted">Zeitraum frei wählen, z. B. Schulhalbjahr.</p>
+
+          <label class="input-label" for="stage">Schulstufe</label>
+          <select id="stage" class="input-select" aria-describedby="stageHint">
+            <option value="sek1" selected>Sekundarstufe I (Standard)</option>
+            <option value="grundschule">Grundschule (engere Schwellen)</option>
+            <option value="bbs">Berufsbildende Schule (weitere Schwellen)</option>
+          </select>
+          <div id="stageHint" class="stage-hint">Aktive Schwellen: gelb ab <b id="thYellow">5%</b>, orange ab <b id="thOrange">10%</b>, rot ab <b id="thRed">15%</b> Gesamtfehlzeitenquote.</div>
+
+          <label class="input-label" for="possibleDays">Mögliche Schulbesuchstage im Zeitraum</label>
+          <input id="possibleDays" type="number" min="0" value="95">
+
+          <div class="grid-2">
+            <div>
+              <label class="input-label" for="excused">Entschuldigte Fehltage</label>
+              <input id="excused" type="number" min="0" value="5">
+            </div>
+            <div>
+              <label class="input-label" for="unexcused">Unentschuldigte Fehltage</label>
+              <input id="unexcused" type="number" min="0" value="1">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="input-label" for="late">Verspätungen</label>
+              <input id="late" type="number" min="0" value="0">
+            </div>
+            <div>
+              <label class="input-label" for="partial">Stundenweises Fehlen</label>
+              <input id="partial" type="number" min="0" value="0">
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="unreachable" type="checkbox">
+            Eltern bei unentschuldigtem Fehlen nicht erreichbar
+          </label>
+
+          <div id="inputWarn" class="input-warn" role="alert" aria-live="assertive">
+            <strong>Eingabe prüfen:</strong>
+            <p id="inputWarnText">Die Summe der Fehltage übersteigt die möglichen Schulbesuchstage.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn secondary" id="resetBtn" aria-label="Eingaben zurücksetzen">Eingaben zurücksetzen</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Status</h2>
+          <div id="statusBox" class="status-box status-orange" role="status" aria-live="polite">
+            <div class="status-title"><span id="statusDot" class="dot"></span><span id="statusLevel">Orange</span></div>
+            <p id="statusText"><strong>verbindlich klären</strong></p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat" style="background: var(--light-blue);">
+              <small>Fehlzeiten gesamt</small>
+              <strong id="totalRate">6,3%</strong>
+            </div>
+            <div class="stat" style="background: #EFFAF4;">
+              <small style="color: var(--green);">Anwesenheit</small>
+              <strong id="attendanceRate">93,7%</strong>
+            </div>
+            <div class="stat">
+              <small style="color: var(--text);">entschuldigt</small>
+              <strong id="excusedRate">5,3%</strong>
+            </div>
+            <div class="stat" style="background: #FFF8E6;">
+              <small style="color: #8A5700;">unentschuldigt</small>
+              <strong id="unexcusedRate">1,1%</strong>
+            </div>
+          </div>
+
+          <div class="ifthen-box">
+            <strong>Statistik-Minimum</strong>
+            <p class="muted">Datum, Stunde, entschuldigt/unentschuldigt, verspätet, Kontaktversuch, Eltern erreicht, Muster, nächste Handlung.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn" id="printBtn" aria-label="Ergebnis als PDF drucken">Ergebnis drucken / als PDF speichern</button>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>Wochentagsmuster</h2>
+        <p class="muted">Optional eintragen, um Häufungen sichtbar zu machen.</p>
+
+        <div class="weekday-table">
+          <div class="weekday-inner" id="weekdayRows">
+            <div class="weekday-head">
+              <span>Wochentag</span>
+              <span>entschuldigt</span>
+              <span>unentschuldigt</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="patternBox" class="pattern-box">
+          <strong>Musterhinweis</strong>
+          <p id="patternText">Keine deutliche Wochentagsballung erkennbar.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <details>
+          <summary>Wie berechnet sich die Ampel?</summary>
+          <p class="muted">Die Ampel ist ein orientierendes Selbst-Check-Werkzeug. Sie ersetzt keine schulische Bewertung im Einzelfall.</p>
+          <p class="muted"><strong>Quoten</strong> werden bezogen auf die eingegebenen möglichen Schulbesuchstage berechnet.</p>
+          <p class="muted"><strong>Punktebewertung (stufenabhängig):</strong></p>
+          <ul class="muted" style="margin-top:0;">
+            <li>Fehlzeitenquote gesamt ≥ Gelb-Schwelle → +1, ≥ Orange-Schwelle → +2, ≥ Rot-Schwelle → +2 (kumulativ)</li>
+            <li>Mindestens 1 unentschuldigter Fehltag → +1</li>
+            <li>Mindestens 3 unentschuldigte Fehltage → +2</li>
+            <li>Quote unentschuldigt ≥ Stufen-Schwelle → +1</li>
+            <li>Wochentagsballung erkannt → +1</li>
+            <li>Eltern bei unentschuldigtem Fehlen nicht erreichbar → +2</li>
+          </ul>
+          <p class="muted"><strong>Schwellen nach Schulstufe:</strong></p>
+          <ul class="muted" style="margin-top:0;">
+            <li><b>Grundschule</b> (engere Schwellen): gelb 3 %, orange 7 %, rot 12 %, unentsch.-Quote 2 %.</li>
+            <li><b>Sekundarstufe I</b> (Standard): gelb 5 %, orange 10 %, rot 15 %, unentsch.-Quote 3 %.</li>
+            <li><b>Berufsbildende Schule</b> (weitere Schwellen): gelb 7 %, orange 14 %, rot 20 %, unentsch.-Quote 4 %.</li>
+          </ul>
+          <p class="muted"><strong>Stufen:</strong> 0 Punkte → <em>Grün – beobachten</em>; 1–3 → <em>Gelb – früh hinschauen</em>; 4–6 → <em>Orange – verbindlich klären</em>; ab 7 → <em>Rot – sofort abgestimmt handeln</em>.</p>
+          <p class="muted"><strong>Wochentagsmuster:</strong> Ein Wochentag gilt als Häufung, wenn er mindestens 2 Fehltage und zugleich mindestens das 1,5-Fache des Wochendurchschnitts trägt.</p>
+        </details>
+      </article>
+    </section>
+
+    <section id="sources" class="view stack" role="tabpanel" aria-label="Quellen">
+      <article class="card">
+        <span class="badge">Quellenbasis</span>
+        <h2>Studien, Texte und regionale Grundlagen</h2>
+        <p class="muted">Kommentierte Literaturliste mit Niedersachsen-, Emsland- und Evidenzbezug. Externe Links öffnen in einem neuen Tab.</p>
+      </article>
+
+      <div class="source-grid">
+        <article class="card">
+          <span class="badge green">Landkreis Emsland</span>
+          <h3>Landkreis Emsland: Schulpflicht</h3>
+          <p class="muted">Öffentliche Darstellung des Landkreises zur Schulpflicht: Ordnungswidrigkeit bei vorsätzlichem oder fahrlässigem Fernbleiben, Anzeige durch die betroffene Schule, Zuständigkeit der Ordnungsbehörden (Landkreis Emsland sowie Lingen (Ems), Meppen, Papenburg), Kontakt Fachbereich Bildung, Kultur und Sport (Frau Gebken, Tel. 05931 44-1383).</p>
+          <a class="source-link" href="https://www.emsland.de/leben-freizeit/bildung/bildung-emsland/schulpflicht.html" target="_blank" rel="noopener">Webseite öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge green">Landkreis Emsland</span>
+          <h3>Kooperationsvereinbarung Schule / Jugendhilfe</h3>
+          <p class="muted">Vereinbarung nach § 8a SGB VIII: Verfahren, Dokumentation, Datenschutz und Meldebogen für Fälle mit Anhaltspunkten auf Kindeswohlgefährdung.</p>
+          <a class="source-link" href="https://www.emsland.de/pdf_files/familien/kooperationsvereinbarung-schule_4006_1.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge green">Landkreis Emsland</span>
+          <h3>Kooperation im Kinderschutz: Übersichtsseite</h3>
+          <p class="muted">Einstiegsseite des Landkreises Emsland mit Ablaufschema, Handlungsleitfaden, Kooperationsvereinbarung und Kontakten des Jugendamts. Empfehlenswert als Startpunkt für Lehrkräfte.</p>
+          <a class="source-link" href="https://www.emsland.de/leben-freizeit/familien/netzwerkkoordination-fruehe-hilfen/kooperation-im-kinderschutz/kooperation-im-kinderschutz.html" target="_blank" rel="noopener">Webseite öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge green">Landkreis Emsland</span>
+          <h3>Meldebogen zur möglichen Kindeswohlgefährdung</h3>
+          <p class="muted">Offizielles Formular des Landkreises Emsland für die Mitteilung an das Jugendamt – wichtig, wenn Fehlzeiten mit gewichtigen Anhaltspunkten auf Kindeswohlgefährdung verbunden sind.</p>
+          <a class="source-link" href="https://www.emsland.de/pdf_files/familien/meldebogen-zur-moeglichen-kindeswohlgefaehrdung-das-jugenamt_3846_1.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge green">Emsland</span>
+          <h3>Bildungsregion Emsland / Bildungsbüro</h3>
+          <p class="muted">Regionalpolitischer Rahmen der Bildungsarbeit im Landkreis Emsland. Kontakt: bildungsbuero@emsland.de, Tel. 05931 44-1158.</p>
+          <a class="source-link" href="https://www.bildungsregion-emsland.de/" target="_blank" rel="noopener">Webseite öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge green">Emsland</span>
+          <h3>VHS Meppen: Schulberatungsstelle „Die 2. Chance"</h3>
+          <p class="muted">Regionales Angebot für schulmüde Schüler:innen (6–14 Jahre) im Emsland. Zielgruppen: Schüler:innen, Eltern und Lehrkräfte. Themen u. a. Schulangst, psychosomatische Symptome, Konflikte, Lernschwierigkeiten und mangelnde Motivation. Freiwillig, kostenlos. Ansprechpartnerin: Simone Dolling, Tel. 05931 9220-16.</p>
+          <a class="source-link" href="https://www.vhs-meppen.de/chancen-foerdern/schule-erfolgreich-abschliessen/die-2-chance/" target="_blank" rel="noopener">Webseite öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge green">RLSB Osnabrück</span>
+          <h3>Schulpsychologie: Regionalabteilung Osnabrück (zuständig für Emsland)</h3>
+          <p class="muted">Spezifische Anlaufstelle für Schulangst, psychische Belastung, komplexe Verläufe, Fallberatung und Wiedereingliederung. Zuständig für den Bereich Weser-Ems einschließlich Emsland.</p>
+          <a class="source-link" href="https://www.rlsb.de/bu/eltern-schueler/schulpsychologie/schulpsychologie-kontakt/regionalabteilung-osnabrueck" target="_blank" rel="noopener">RLSB Osnabrück öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge">Niedersachsen</span>
+          <h3>Niedersächsisches Kultusministerium: Handreichung zum Schulabsentismus</h3>
+          <p class="muted">Zentraler Landesrahmen für Definitionen, Dokumentation, Prävention, Intervention, Wiedereingliederung, Netzwerkarbeit, Schulpsychologie und Qualitätsmerkmale schulischer Absentismuskonzepte.</p>
+          <a class="source-link" href="https://www.mk.niedersachsen.de/download/206112/Handreichung_zum_Schulabsentismus.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge">Niedersachsen</span>
+          <h3>Ergänzende Bestimmungen zum Rechtsverhältnis zur Schule und zur Schulpflicht (Neufassung 2025)</h3>
+          <p class="muted">RdErl. d. MK v. 8.12.2025, SVBl. 1/2026 S. 9. Aktueller Rechtsrahmen für Schulpflicht, Beurlaubung, Versäumnisse, Schulpflichtverletzung. Ersetzt den Erlass vom 1.12.2016.</p>
+          <a class="source-link" href="https://www.mk.niedersachsen.de/download/224562/MK-SVBl_01_26_Amtl._Teil_S._9-23_.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge slate">Praxis</span>
+          <h3>MaßArbeit Landkreis Osnabrück: Handreichung Schulabsentismus</h3>
+          <p class="muted">60-seitige regionale Handreichung der Ausbildungsregion Osnabrück (gleiche RLSB-Region wie Emsland). Enthält die Frühwarnschwelle „3 unentschuldigte Versäumnisse in 10 Schulbesuchstagen" mit Ablaufschema. Methodisch besonders nah am Emsland.</p>
+          <a class="source-link" href="https://www.ausbildungsregion-osnabrueck.de/sites/default/files/2021-07/Handreichung%20Schulabsentismus%20%20Ma%C3%9FArbeit.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge slate">Praxis</span>
+          <h3>Bildungsregion Südniedersachsen: Leitfaden Schulabsentismus</h3>
+          <p class="muted">Praxisleitfaden mit schulischen Ablauf- und Kooperationsperspektiven. Nicht Emsland, aber als Vergleichsmaterial für regionale Verfahren nützlich.</p>
+          <a class="source-link" href="https://bildungsregion-suedniedersachsen.de/wp-content/uploads/2021/06/Leitfaden_fuer_Schulen_im_Umgang_mit_Schulabsentismus_2021-06-08.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge slate">Praxis</span>
+          <h3>Landkreis Cloppenburg: Handreichung Schulabsentismus</h3>
+          <p class="muted">Aktuelle regionale Handreichung aus Niedersachsen. Als Vergleich für Ablaufpläne, Tabellenlogik und regionale Zuständigkeiten nutzbar.</p>
+          <a class="source-link" href="https://www.lkclp.de/uploads/client/pms/files/handreichung-schulabsentismus-landkreis-cloppenburg.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge amber">Forschung</span>
+          <h3>Ricking, Heinrich (2003): Schulabsentismus als Forschungsgegenstand</h3>
+          <p class="muted">Monografie. Grundlagen zu Begriffen, Formen, Ursachen, Folgen und Interventionsperspektiven bei Schulabsentismus.</p>
+          <a class="source-link" href="https://oops.uni-oldenburg.de/574/11/ricsch03.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge amber">Forschung</span>
+          <h3>Stamm, Margrit (2007): Schulabsentismus. Eine unterschätzte pädagogische Herausforderung</h3>
+          <p class="muted">Fachaufsatz in „Die Deutsche Schule", 99(1), S. 50–61. Betont Schulabsentismus als pädagogisches und schulisches Bedingungsgefüge.</p>
+          <a class="source-link" href="https://www.pedocs.de/volltexte/2023/27286/pdf/DDS_2007_1_Stamm_Schulabsentismus.pdf" target="_blank" rel="noopener">PDF öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge amber">Forschung</span>
+          <h3>Ricking, Heinrich / Speck, Karsten (Hrsg., 2018): Schulabsentismus und Eltern</h3>
+          <p class="muted">Sammelband (Springer VS), ISBN 978-3-658-18585-5. Aktueller wissenschaftlicher Stand zu elternbedingtem Fernbleiben, Diagnostik und Kooperation. Einleitungskapitel frei zugänglich.</p>
+          <a class="source-link" href="https://link.springer.com/chapter/10.1007/978-3-658-18585-5_1" target="_blank" rel="noopener">Kapitel öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge slate">Evidenz</span>
+          <h3>CDC: School Connectedness Helps Students Thrive</h3>
+          <p class="muted">Beschreibt Schulverbundenheit als Schutzfaktor. Schüler:innen mit höherer Schulbindung zeigen u. a. bessere Anwesenheit, höhere Leistungen und höhere Abschlusswahrscheinlichkeit.</p>
+          <a class="source-link" href="https://www.cdc.gov/youth-behavior/school-connectedness/index.html" target="_blank" rel="noopener">Webseite öffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="badge slate">Evidenz</span>
+          <h3>Attendance Works: Chronic Absence als Schulqualitätsindikator</h3>
+          <p class="muted">US-amerikanische Praxis- und Forschungsplattform. Begründet, warum chronische Fehlzeiten als zentraler Schulqualitätsindikator gelten – mit Materialien für schulische Frühwarnsysteme.</p>
+          <a class="source-link" href="https://www.attendanceworks.org/" target="_blank" rel="noopener">Webseite öffnen</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="wrap ftcols">
+      <div>
+        <strong>Absentismusprävention als Schulqualität</strong>
+        <p>Eine Arbeitshilfe für Kolleg:innen, Schulleitung und Studierende. Niedersachsen · Schwerpunkt Emsland.</p>
+        <p>Stand: Mai 2026 · Version 2.3</p>
+      </div>
+      <div>
+        <strong>Datenschutz</strong>
+        <p>Alle Eingaben in der Ampel und im Wochentagsmuster bleiben ausschließlich in Ihrem Browser. Es werden keine personenbezogenen Daten erhoben, gespeichert oder übertragen. Die Seite setzt keine Cookies.</p>
+      </div>
+      <div>
+        <strong>Kontakt &amp; Impressum</strong>
+        <p>Schulsozialarbeit: <a href="https://gratis-4589610.webadorsite.com/" target="_blank" rel="noopener">Homepage besuchen</a></p>
+        <p><a href="https://gratis-4589610.webadorsite.com/" target="_blank" rel="noopener">Impressum (siehe Hauptseite)</a></p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.15);">
+      <p style="margin:0; font-size:13px;">
+        <strong>Wichtiger Hinweis:</strong> Diese Seite ist eine fachliche Arbeitshilfe und ersetzt keine offizielle Verfahrensregelung der Einzelschule oder Behörde. Keine Rechtsberatung. Im Einzelfall sind die schulinternen Verfahren und die Vorgaben des Landkreises maßgeblich.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const ifThenRows = [
+      {
+        id: "first",
+        label: "Erster unentschuldigter Morgen",
+        level: "Gelb",
+        ifText: "Schüler:in fehlt. Keine Abmeldung liegt vor.",
+        then: [
+          "Fehlzeit sofort markieren.",
+          "Meldung an zuständige Stelle auslösen.",
+          "Eltern/Sorgeberechtigte anrufen: Wir vermissen Ihr Kind in der Schule. Ist alles in Ordnung?",
+          "Grund, Uhrzeit und Ergebnis dokumentieren."
+        ]
+      },
+      {
+        id: "unreachable",
+        label: "Eltern nicht erreichbar",
+        level: "Orange",
+        ifText: "Kind fehlt unentschuldigt. Eltern werden nicht erreicht.",
+        then: [
+          "Zweiten Kontaktversuch nach festem Zeitfenster starten.",
+          "Notfallkontakte prüfen, wenn schulisch zulässig hinterlegt.",
+          "Schulsozialarbeit und Schulleitung informieren.",
+          "Bei Risikolage Schutzkette prüfen.",
+          "Alle Versuche mit Uhrzeit dokumentieren."
+        ]
+      },
+      {
+        id: "excused",
+        label: "Viele entschuldigte Fehltage",
+        level: "Gelb",
+        ifText: "Fehlzeiten sind formal entschuldigt, aber häufig oder musterhaft.",
+        then: [
+          "Fehlzeitenquote berechnen und im Verhältnis zu möglichen Schulbesuchstagen bewerten.",
+          "Muster prüfen: Wochentag, Fach, Randstunde, Leistungsnachweis.",
+          "Niedrigschwelliges Gespräch anbieten.",
+          "Gesundheitliche, psychische, familiäre und schulische Belastungen klären.",
+          "Bei psychosomatischen Hinweisen oder Schulangst Schulpsychologie einbeziehen."
+        ]
+      },
+      {
+        id: "three",
+        label: "3 unentschuldigte Versäumnisse / 10 Tage",
+        level: "Orange",
+        ifText: "Frühwarnschwelle erreicht (regionale Praxisempfehlung, z. B. MaßArbeit Osnabrück, Südniedersachsen).",
+        then: [
+          "Schriftlich informieren und Gespräch ansetzen.",
+          "Bisherige Kontakte und Fehlzeiten bündeln.",
+          "Schulleitung informieren.",
+          "Jugendamt-/Ordnungsamt-Hinweis nach Landesverfahren vorbereiten.",
+          "Ursachenhypothese klären: Schwänzen, Angst, Eltern, Mischform."
+        ]
+      },
+      {
+        id: "acute",
+        label: "Unklarer Aufenthaltsort / Risikolage",
+        level: "Rot",
+        ifText: "Kind fehlt, niemand ist erreichbar, Risiko ist nicht auszuschließen.",
+        then: [
+          "Schulleitung sofort einbeziehen.",
+          "Bekannte Risikofaktoren prüfen.",
+          "Schutzkette nach schulischem Konzept aktivieren.",
+          "Keine Alleinentscheidung treffen.",
+          "Dokumentation fortlaufend führen."
+        ]
+      },
+      {
+        id: "formal",
+        label: "Formaler Weg Jugendamt / Ordnungsamt",
+        level: "Rot",
+        ifText: "Unentschuldigtes Fehlen setzt sich trotz Kontaktaufnahme, Gesprächen, Dokumentation und pädagogischer Maßnahmen fort.",
+        then: [
+          "Fehlzeitenübersicht erstellen: Datum, Stunden, entschuldigt/unentschuldigt, Muster.",
+          "Kontaktversuche nachweisen: Telefon, Schreiben, Gespräch, Nichterreichbarkeit.",
+          "Bisherige pädagogische Maßnahmen dokumentieren.",
+          "Schulleitung einbeziehen und weiteres Vorgehen abstimmen.",
+          "Spätestens bei drei unentschuldigten Versäumnissen innerhalb von zehn Schulbesuchstagen erneut Kontakt aufnehmen.",
+          "Sorgeberechtigte schriftlich darauf hinweisen, dass weiteres unentschuldigtes Fehlen an Jugendamt und Ordnungsamt gemeldet wird.",
+          "Bei Fortsetzung: Jugendamt informieren.",
+          "Bei Fortsetzung: Anzeige an die zuständige Ordnungsbehörde. Im Emsland richtet sich die Zuständigkeit nach dem Gebiet der Schule: Landkreis Emsland oder Städte Lingen (Ems), Meppen, Papenburg.",
+          "Pädagogische Lösungssuche parallel fortsetzen.",
+          "Rückkehrplan und externe Unterstützung prüfen: Schulpsychologie, Die 2. Chance, Jugendhilfe, Erziehungsberatung. Bei Anhaltspunkten für Kindeswohlgefährdung den Emsland-Handlungsleitfaden Kinderschutz und den Meldebogen nutzen."
+        ]
+      },
+      {
+        id: "anxiety",
+        label: "Verdacht auf Schulangst",
+        level: "Orange",
+        ifText: "Angst, Panik, psychosomatische Beschwerden oder massiver Rückzug prägen das Bild.",
+        then: [
+          "Nicht als Unwillen etikettieren.",
+          "Schutz vor Bloßstellung sichern.",
+          "Kleinschrittigen Rückkehrplan erstellen.",
+          "Schulpsychologie einbeziehen oder Fallberatung anfragen.",
+          "Bei Bedarf Erziehungsberatung, Kinder- und Jugendpsychiatrie oder Jugendhilfe ergänzen."
+        ]
+      },
+      {
+        id: "complex",
+        label: "Komplexer Verlauf / keine Besserung",
+        level: "Rot",
+        ifText: "Fehlzeiten bleiben trotz Kontakt, Gesprächen und schulischer Maßnahmen bestehen.",
+        then: [
+          "Fallrunde mit Schulleitung, Klassenleitung, Schulsozialarbeit und ggf. Beratungslehrkraft einberufen.",
+          "Schulpsychologische Beratung des RLSB prüfen.",
+          "Die 2. Chance oder andere regionale Unterstützungsangebote prüfen.",
+          "Rückkehrplan mit überprüfbaren Zwischenschritten vereinbaren.",
+          "Zuständigkeiten und Wiedervorlage terminieren."
+        ]
+      }
+    ];
+
+    const weekdays = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag"];
+    const VALID_TABS = ["start", "theory", "concept", "ifthen", "data", "sources"];
+
+    // Stufenabhängige Schwellen für die Gesamtfehlzeitenquote (in %)
+    const stagePresets = {
+      grundschule: { yellow: 3, orange: 7,  red: 12, unexcRate: 2 },
+      sek1:        { yellow: 5, orange: 10, red: 15, unexcRate: 3 },
+      bbs:         { yellow: 7, orange: 14, red: 20, unexcRate: 4 }
+    };
+    let currentStage = "sek1";
+
+    function percent(value, total) {
+      if (!total || total <= 0) return 0;
+      return Math.round((value / total) * 1000) / 10;
+    }
+
+    function formatPct(value) {
+      return String(value).replace(".", ",") + "%";
+    }
+
+    function getNum(id) {
+      return Number(document.getElementById(id).value) || 0;
+    }
+
+    function updateTabs(tabId, updateHash) {
+      if (!VALID_TABS.includes(tabId)) tabId = "start";
+
+      document.querySelectorAll(".tab").forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      document.querySelectorAll(".view").forEach(view => {
+        view.classList.toggle("active", view.id === tabId);
+      });
+
+      if (updateHash !== false) {
+        const newHash = "#" + tabId;
+        if (location.hash !== newHash) {
+          history.replaceState(null, "", newHash);
+        }
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => updateTabs(btn.dataset.tab));
+    });
+
+    window.addEventListener("hashchange", () => {
+      const tabId = location.hash.replace("#", "");
+      if (VALID_TABS.includes(tabId)) updateTabs(tabId, false);
+    });
+
+    function renderSituations() {
+      const list = document.getElementById("situations");
+      list.innerHTML = "";
+      ifThenRows.forEach((row, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "situation-btn" + (index === 0 ? " active" : "");
+        btn.dataset.id = row.id;
+        btn.innerHTML = `<strong>${row.label}</strong><small>${row.level}</small>`;
+        btn.addEventListener("click", () => selectSituation(row.id));
+        list.appendChild(btn);
+      });
+      selectSituation("first");
+    }
+
+    function selectSituation(id) {
+      const row = ifThenRows.find(item => item.id === id) || ifThenRows[0];
+      document.querySelectorAll(".situation-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.id === id);
+      });
+      document.getElementById("ifthen-title").textContent = row.label;
+      const level = document.getElementById("ifthen-level");
+      level.textContent = row.level;
+      level.className = "badge";
+      if (row.level === "Rot") level.classList.add("rose");
+      if (row.level === "Orange") level.classList.add("amber");
+      document.getElementById("ifthen-if").textContent = row.ifText;
+      const ol = document.getElementById("ifthen-then");
+      ol.innerHTML = "";
+      row.then.forEach(step => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        ol.appendChild(li);
+      });
+    }
+
+    function renderWeekdays() {
+      const holder = document.getElementById("weekdayRows");
+      weekdays.forEach(day => {
+        const row = document.createElement("div");
+        row.className = "weekday-row";
+        row.innerHTML = `
+          <div class="weekday-name">${day}</div>
+          <label class="wk-input">
+            <span class="wk-label">entschuldigt</span>
+            <input type="number" min="0" value="0" data-day="${day}" data-kind="excused" aria-label="${day} entschuldigt">
+          </label>
+          <label class="wk-input">
+            <span class="wk-label">unentschuldigt</span>
+            <input type="number" min="0" value="0" data-day="${day}" data-kind="unexcused" aria-label="${day} unentschuldigt">
+          </label>
+        `;
+        holder.appendChild(row);
+      });
+
+      holder.querySelectorAll("input").forEach(input => {
+        input.addEventListener("input", updateAmpel);
+      });
+    }
+
+    function weekdayPatterns() {
+      const rows = weekdays.map(day => {
+        const excused = Number(document.querySelector(`input[data-day="${day}"][data-kind="excused"]`).value) || 0;
+        const unexcused = Number(document.querySelector(`input[data-day="${day}"][data-kind="unexcused"]`).value) || 0;
+        return { day, excused, unexcused, total: excused + unexcused };
+      });
+
+      const max = Math.max(...rows.map(row => row.total), 0);
+      if (max === 0) return [];
+      const avg = rows.reduce((sum, row) => sum + row.total, 0) / rows.length;
+
+      return rows
+        .filter(row => row.total >= 2 && row.total >= avg * 1.5)
+        .map(row => `${row.day}: auffällige Häufung (${row.total} Fehltage)`);
+    }
+
+    function updateAmpel() {
+      const possibleDays = getNum("possibleDays");
+      const excused = getNum("excused");
+      const unexcused = getNum("unexcused");
+      const unreachable = document.getElementById("unreachable").checked;
+      const patterns = weekdayPatterns();
+      const totalAbsent = excused + unexcused;
+      const attendance = Math.max(possibleDays - totalAbsent, 0);
+
+      const totalRate = percent(totalAbsent, possibleDays);
+      const excusedRate = percent(excused, possibleDays);
+      const unexcusedRate = percent(unexcused, possibleDays);
+      const attendanceRate = percent(attendance, possibleDays);
+
+      // Eingabe-Validierung
+      const warn = document.getElementById("inputWarn");
+      const warnText = document.getElementById("inputWarnText");
+      if (possibleDays > 0 && totalAbsent > possibleDays) {
+        warn.classList.add("show");
+        warnText.textContent = `Die Summe der Fehltage (${totalAbsent}) übersteigt die möglichen Schulbesuchstage (${possibleDays}). Bitte Zahlen prüfen.`;
+      } else if (possibleDays === 0 && totalAbsent > 0) {
+        warn.classList.add("show");
+        warnText.textContent = "Bitte zuerst die möglichen Schulbesuchstage eintragen.";
+      } else {
+        warn.classList.remove("show");
+      }
+
+      // Stufenabhängige Schwellen
+      const preset = stagePresets[currentStage] || stagePresets.sek1;
+
+      let score = 0;
+      if (totalRate >= preset.yellow) score += 1;
+      if (totalRate >= preset.orange) score += 2;
+      if (totalRate >= preset.red) score += 2;
+      if (unexcused >= 1) score += 1;
+      if (unexcused >= 3) score += 2;
+      if (unexcusedRate >= preset.unexcRate) score += 1;
+      if (patterns.length > 0) score += 1;
+      if (unreachable) score += 2;
+
+      let level = "Grün";
+      let text = "beobachten";
+      let cls = "status-green";
+      let dot = "#2E8B57";
+
+      if (score >= 7) {
+        level = "Rot";
+        text = "sofort abgestimmt handeln";
+        cls = "status-red";
+        dot = "#C94B4B";
+      } else if (score >= 4) {
+        level = "Orange";
+        text = "verbindlich klären";
+        cls = "status-orange";
+        dot = "#D88A00";
+      } else if (score >= 1) {
+        level = "Gelb";
+        text = "früh hinschauen";
+        cls = "status-yellow";
+        dot = "#D6A900";
+      }
+
+      const statusBox = document.getElementById("statusBox");
+      statusBox.className = `status-box ${cls}`;
+      document.getElementById("statusLevel").textContent = level;
+      document.getElementById("statusText").innerHTML = `<strong>${text}</strong>`;
+      document.getElementById("statusDot").style.background = dot;
+
+      document.getElementById("totalRate").textContent = formatPct(totalRate);
+      document.getElementById("attendanceRate").textContent = formatPct(attendanceRate);
+      document.getElementById("excusedRate").textContent = formatPct(excusedRate);
+      document.getElementById("unexcusedRate").textContent = formatPct(unexcusedRate);
+
+      const patternBox = document.getElementById("patternBox");
+      const patternText = document.getElementById("patternText");
+      if (patterns.length) {
+        patternBox.classList.add("warn");
+        patternText.innerHTML = "<ul>" + patterns.map(item => `<li>${item}</li>`).join("") + "</ul>";
+      } else {
+        patternBox.classList.remove("warn");
+        patternText.textContent = "Keine deutliche Wochentagsballung erkennbar.";
+      }
+    }
+
+    ["possibleDays", "excused", "unexcused", "late", "partial", "unreachable"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateAmpel);
+      document.getElementById(id).addEventListener("change", updateAmpel);
+    });
+
+    // Schulstufe wechseln: aktive Schwellen anzeigen und neu berechnen
+    function updateStageDisplay() {
+      const p = stagePresets[currentStage] || stagePresets.sek1;
+      document.getElementById("thYellow").textContent = p.yellow + "%";
+      document.getElementById("thOrange").textContent = p.orange + "%";
+      document.getElementById("thRed").textContent = p.red + "%";
+    }
+    document.getElementById("stage").addEventListener("change", e => {
+      currentStage = e.target.value;
+      updateStageDisplay();
+      updateAmpel();
+    });
+
+    // Drucken / als PDF speichern: vorher Erklär-Detail öffnen,
+    // damit die Berechnungsgrundlage mit ausgedruckt wird.
+    document.getElementById("printBtn").addEventListener("click", () => {
+      document.querySelectorAll("#data details").forEach(d => d.open = true);
+      // Wenn der Nutzer nicht auf dem Ampel-Tab ist, dorthin wechseln, bevor gedruckt wird.
+      updateTabs("data", false);
+      // Kurz warten, damit der DOM-Wechsel sichtbar wird.
+      setTimeout(() => window.print(), 50);
+    });
+
+    // Eingaben zurücksetzen
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("stage").value = "sek1";
+      currentStage = "sek1";
+      document.getElementById("possibleDays").value = 95;
+      document.getElementById("excused").value = 0;
+      document.getElementById("unexcused").value = 0;
+      document.getElementById("late").value = 0;
+      document.getElementById("partial").value = 0;
+      document.getElementById("unreachable").checked = false;
+      document.querySelectorAll('input[data-day]').forEach(i => i.value = 0);
+      updateStageDisplay();
+      updateAmpel();
+    });
+
+    renderSituations();
+    renderWeekdays();
+    updateStageDisplay();
+    updateAmpel();
+
+    // Initialer Tab aus URL-Hash
+    const initialHash = location.hash.replace("#", "");
+    if (VALID_TABS.includes(initialHash)) {
+      updateTabs(initialHash, false);
+    }
+  </script>
+</body>
+</html>
