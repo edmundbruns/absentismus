@@ -624,6 +624,19 @@
       .logo { background: white; border-color: var(--primary); color: var(--primary); }
     }
   </style>
+<style id="eb-einordnung-css">
+.eb-ein{margin:18px auto;max-width:1100px;border:1px solid #d6dde6;border-left:5px solid #1f4e79;border-radius:12px;background:#f7f9fc;color:#1e2a38;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.eb-ein summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.eb-ein summary::-webkit-details-marker{display:none}
+.eb-ein summary::after{content:"Details anzeigen";margin-left:auto;font-size:13px;font-weight:600;color:#1f4e79;text-decoration:underline}
+.eb-ein[open] summary::after{content:"Details ausblenden"}
+.eb-ein .eb-tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.eb-ein .t-recht{background:#dbe8f5;color:#173b5c}.eb-ein .t-fach{background:#dcefe3;color:#1d5b38}.eb-ein .t-eigen{background:#fbe7c6;color:#6b4300}
+.eb-ein dl{margin:0;padding:0 16px 14px;display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:6px 14px}
+.eb-ein dt{font-weight:700;color:#3c5068}.eb-ein dd{margin:0}
+.eb-ein a{color:#1f4e79}
+@media(max-width:620px){.eb-ein{margin:14px 10px}.eb-ein dl{grid-template-columns:1fr}.eb-ein dt{margin-top:6px}.eb-ein summary::after{margin-left:0}}
+</style>
 </head>
 <body>
   <a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
@@ -828,6 +841,9 @@
     </section>
 
     <section id="data" class="view stack" role="tabpanel" aria-label="Ampel">
+<!-- Baustein Einordnung (Stand 23.11.2026) -->
+<details class="eb-ein" aria-label="Fachliche und rechtliche Einordnung"><summary>Fachliche und rechtliche Einordnung: <span class="eb-tag t-recht">Gesetz / Erlass</span><span class="eb-tag t-fach">Fachliche Empfehlung</span><span class="eb-tag t-eigen">Eigenes Modell</span></summary><dl><dt>Gesetz / Erlass</dt><dd>Schulpflicht nach §§ 63 ff. NSchG. Näheres regelt der RdErl. d. MK „Ergänzende Bestimmungen zum Rechtsverhältnis zur Schule und zur Schulpflicht“ vom 8.12.2025 (SVBl. 1/2026 S. 9).</dd><dt>Fachliche Empfehlung</dt><dd>Handreichung zum Schulabsentismus des Niedersächsischen Kultusministeriums. Die Frühwarnschwelle „3 unentschuldigte Versäumnisse in 10 Schulbesuchstagen“ stammt aus regionalen Praxisleitfäden (u. a. MaßArbeit Landkreis Osnabrück). Alle Quellen im Reiter „Quellen“.</dd><dt>Eigenes Modell</dt><dd>Die Prozentschwellen (gelb, orange, rot), die Punkte und die Wochentagsregel der Ampel sind selbst entwickelt. <strong>Es sind keine niedersächsischen Grenzwerte</strong> und keine Vorgaben einer Behörde.</dd><dt>Verbindlichkeit</dt><dd>Keine. Die Ampel dient der eigenen Orientierung und ersetzt keine Bewertung im Einzelfall.</dd><dt>Maßgeblich vor Ort</dt><dd>Das Verfahren der eigenen Schule, die Entscheidung der Schulleitung und die Vorgaben des Landkreises.</dd><dt>Datenschutz</dt><dd>Alle Eingaben bleiben im Browser. Es werden keine Daten übertragen. Bitte trotzdem keine Namen eingeben.</dd><dt>Stand der Prüfung</dt><dd>23.11.2026</dd></dl></details>
+
       <div class="grid-2">
         <article class="card">
           <h2>Ampel prüfen</h2>
@@ -941,7 +957,7 @@
       <article class="card">
         <details>
           <summary>Wie berechnet sich die Ampel?</summary>
-          <p class="muted">Die Ampel ist ein orientierendes Selbst-Check-Werkzeug. Sie ersetzt keine schulische Bewertung im Einzelfall.</p>
+          <p class="muted">Die Ampel ist ein orientierendes Selbst-Check-Werkzeug. Sie ersetzt keine schulische Bewertung im Einzelfall. Die folgenden Schwellen und Punkte sind ein selbst entwickeltes Modell und keine Vorgabe des Landes Niedersachsen.</p>
           <p class="muted"><strong>Quoten</strong> werden bezogen auf die eingegebenen möglichen Schulbesuchstage berechnet.</p>
           <p class="muted"><strong>Punktebewertung (stufenabhängig):</strong></p>
           <ul class="muted" style="margin-top:0;">
